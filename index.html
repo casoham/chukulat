@@ -93,12 +93,15 @@ section.dentro .cortina.izq{clip-path:inset(0 0 0 0)}
 
 /* 5 cierre */
 #cierre{background:var(--marfil)}
-#cierre .centro{left:0;right:0;top:130px;display:flex;flex-direction:column;align-items:center}
-#cierre .glifo{width:330px;height:330px}
+#cierre .carrusel{left:0;top:0;width:960px;height:1080px;overflow:hidden;background:#1a1008}
+#cierre .carrusel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity 1.6s ease,transform 7s linear}
+#cierre .carrusel img.vis{opacity:1;transform:scale(1)}
+#cierre .centro{left:960px;right:0;top:150px;display:flex;flex-direction:column;align-items:center}
+#cierre .glifo{width:300px;height:300px}
 #cierre .glifo img{width:100%;display:block}
-#cierre .nombre{font-size:150px;line-height:1;margin-top:28px;letter-spacing:.02em}
-#cierre .colores{left:585px;top:770px;display:flex}
-#cierre .colores div{width:150px;height:150px;transform:scaleY(0);transform-origin:bottom;transition:transform 1.1s var(--suave);transition-delay:var(--d)}
+#cierre .nombre{font-size:132px;line-height:1;margin-top:26px;letter-spacing:.02em}
+#cierre .colores{left:1165px;top:780px;display:flex}
+#cierre .colores div{width:110px;height:110px;transform:scaleY(0);transform-origin:bottom;transition:transform 1.1s var(--suave);transition-delay:var(--d)}
 #cierre.dentro .colores div{transform:none}
 
 #notas{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:rgba(6,42,18,.96);color:var(--marfil);font:20px/1.5 var(--sans);padding:22px 40px;z-index:100;display:none;white-space:pre-wrap}
@@ -184,6 +187,13 @@ Clic 3 · «Va, pues»: lo que cambiaríamos la próxima vez.">
 </section>
 
 <section id="cierre" data-pasos="0" data-notas="(Gracias. Invitar a probar El chele y El moreno en el stand.)">
+  <div class="capa carrusel cortina izq">
+    <img class="vis" src="recursos/foto-portada.webp" alt="">
+    <img src="recursos/foto-piedras.webp" alt="">
+    <img src="recursos/foto-manos.webp" alt="">
+    <img src="recursos/foto-caja.webp" alt="">
+    <img src="recursos/foto-acostadas.webp" alt="">
+  </div>
   <div class="capa centro">
     <div class="glifo e"><img src="recursos/glifo.png" alt="Glifo de Chukulat"></div>
     <div class="nombre e" style="--d:.4s">Chukulat</div>

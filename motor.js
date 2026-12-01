@@ -139,6 +139,14 @@ escenaEl.addEventListener('contextmenu', e => { e.preventDefault(); ant(); });
 
 /* vida: burbujas de CO2 en química */
 const vida = {};
+(() => { // carrusel de fotos de marca en el cierre
+  const fotos = [...document.querySelectorAll('#cierre .carrusel img')];
+  let k = 0, t = null;
+  vida.cierre = {
+    start() { if (t) return; t = setInterval(() => { fotos[k].classList.remove('vis'); k = (k + 1) % fotos.length; fotos[k].classList.add('vis'); }, 3800); },
+    stop() { clearInterval(t); t = null; },
+  };
+})();
 (() => {
   const cv = document.querySelector('#quimica .burbujas'), cx = cv.getContext('2d');
   let on = false, fuerte = false, bs = [];

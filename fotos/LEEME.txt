@@ -10,3 +10,4 @@ resultado-1  ->  foto horizontal de sus botellas terminadas (marco grande)
 resultado-2  ->  foto cuadrada de sus botellas (marco pequeño)
 
 Fotos verticales (más altas que anchas) llenan mejor los marcos.
+tamarindo-olla  ->  su foto del tamarindo hirviendo en la olla (slide 2, clic 2)

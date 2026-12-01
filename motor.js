@@ -92,6 +92,7 @@ function aplicar(s, p) {
   s.dataset.paso = p;
   for (let k = 1; k <= 6; k++) s.classList.toggle('p' + k, p >= k);
   s.querySelectorAll('[data-p]').forEach(e => e.classList.toggle('on', +e.dataset.p <= p && (s.id !== 'proceso' || +e.dataset.p === p)));
+  s.querySelectorAll('[data-ver]').forEach(e => { const [a, b] = e.dataset.ver.split('-').map(Number); e.classList.toggle('vis', p >= a && p <= b); });
   s.querySelectorAll('.pasos li').forEach(li => { const n = +li.dataset.n; li.classList.toggle('ahora', n === p); li.classList.toggle('hecho', n < p); });
   s.querySelectorAll('.ecuacion span').forEach((e, k) => e.classList.toggle('on', k <= p));
   vida[s.id]?.paso?.(p);

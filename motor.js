@@ -75,7 +75,8 @@ document.querySelectorAll('[data-foto]').forEach(m => {
 
 /* escalado */
 const ajustar = () => {
-  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  const m = document.getElementById('marco');
+  const s = Math.min(m.clientWidth / 1920, m.clientHeight / 1080);
   escenaEl.style.transform = `translate(-50%,-50%) scale(${s})`;
 };
 addEventListener('resize', ajustar); ajustar();
@@ -129,7 +130,10 @@ addEventListener('keydown', e => {
   else if (k === 'b' || k === 'B' || k === '.') { const b = document.getElementById('negro'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; }
   else if (k === 'f' || k === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 });
-escenaEl.addEventListener('click', sig);
+escenaEl.addEventListener('click', e => { (e.clientX < innerWidth * .3) ? ant() : sig(); });
+let x0 = null;
+escenaEl.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+escenaEl.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) { e.preventDefault(); dx < 0 ? sig() : ant(); } });
 escenaEl.addEventListener('contextmenu', e => { e.preventDefault(); ant(); });
 
 /* vida: burbujas de CO2 en química */
